@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Little Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ไอคอน (ใช้ซ้ำทั้งเว็บ) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-stall" viewBox="0 0 24 24"><path d="M4 3h16v6H4z M6 9v9 M18 9v9 M3 18h18 M3 21h18"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7z M4 7l8 4 8-4 M12 11v10"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10h4v10z M10 20V4h4v16z M16 20v-7h4v7z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8 M5 10v10h5v-6h4v6h5V10"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ========== Login / Sign in ========== -->
+  <section id="authView" class="screen auth hidden">
+    <div class="logo big"></div>
+    <div class="logo-sub" id="authTitle">LogIn</div>
+    <form id="authForm" class="auth-box">
+      <input id="username" placeholder="Username" required pattern="[A-Za-z0-9_]{3,20}"
+             title="ตัวอักษรอังกฤษ ตัวเลข หรือ _ ความยาว 3-20 ตัว" autocomplete="username" />
+      <div class="pw">
+        <input id="password" type="password" placeholder="Password" required minlength="6" autocomplete="current-password" />
+        <button type="button" id="eyePw" class="plain" aria-label="show password"><svg class="ic"><use href="#i-eye"/></svg></button>
+      </div>
+      <button class="btn" id="authBtn">Log in</button>
+    </form>
+    <div id="authError" class="error"></div>
+    <a href="#" id="toggleAuth" class="link">No account? Sign In</a>
+  </section>
+
+  <!-- ========== Home (3 แท็บ) ========== -->
+  <section id="homeView" class="screen hidden">
+    <header class="topbar">
+
+      <div class="logo"></div>
+
+      <div class="topright">
+
+        <button class="plain mail" id="mailBtn" aria-label="invitations">
+
+          <svg class="ic"><use href="#i-mail"/></svg><span class="dot hidden" id="mailDot">0</span>
+
+        </button>
+
+        <button class="user" id="userBtn"></button>
+
+      </div>
+
+    </header>
+
+    <!-- The store -->
+        <!-- The store -->
+    <div class="page" id="tab-store">
+      <h2 class="page-title">The store <span id="storeCount">0/3</span>
+        <button class="circle-btn" id="addStoreBtn" aria-label="create store">+</button></h2>
+      <div id="storeEmpty" class="empty">No store</div>
+      <div id="storeList"></div>
+
+      <h2 class="page-title partner-title">My partner store <span id="partnerCount">0</span></h2>
+      <div id="partnerEmpty" class="empty">No partner store</div>
+      <div id="partnerList"></div>
+    </div>
+
+    <!-- My stock -->
+    <div class="page hidden" id="tab-stock">
+      <h2 class="page-title">My stock <span id="stockCount">0/50</span>
+        <button class="circle-btn" id="addItemBtn" aria-label="create item">+</button></h2>
+      <div id="stockEmpty" class="empty">No item in stock</div>
+      <div id="stockList" class="grid"></div>
+    </div>
+
+    <!-- Selling status -->
+    <div class="page hidden" id="tab-status">
+      <h2 class="page-title">Selling Table
+        <button class="plain right" id="eyeCols" aria-label="columns"><svg class="ic"><use href="#i-eye"/></svg></button></h2>
+      <div class="filters">
+        <select id="statusStore"></select>
+        <select id="statusSeller"></select>
+      </div>
+      <div id="statusSummary"></div>
+      <div id="statusEmpty" class="empty">No selling item</div>
+      <div class="table-wrap"><table id="statusTable" class="hidden"></table></div>
+    </div>
+
+    <nav class="tabbar">
+      <button data-tab="store" class="active" aria-label="store"><svg class="ic"><use href="#i-stall"/></svg></button>
+      <button data-tab="stock" aria-label="stock"><svg class="ic"><use href="#i-box"/></svg></button>
+      <button data-tab="status" aria-label="status"><svg class="ic"><use href="#i-chart"/></svg></button>
+    </nav>
+  </section>
+    <!-- ========== Edit inside ========== -->
+  <section id="editView" class="screen hidden">
+    <header class="topbar">
+      <div class="logo"></div>
+      <div class="top-right-group">
+        <span id="editStoreName" class="store-name-top"></span>
+        <button class="plain" id="editHome" aria-label="home"><svg class="ic"><use href="#i-home"/></svg></button>
+      </div>
+    </header>
+
+    <div class="memberbar" id="memberBar"></div>
+
+    <div class="page edit-page">
+      <div id="editBody"></div>
+    </div>
+
+    <div class="drawer" id="drawer">
+      <button type="button" class="drawer-bar" id="drawerToggle">
+        <span>My stock</span><span id="drawerArrow">▲</span>
+      </button>
+      <div class="drawer-body">
+        <div class="pick-row" id="pickList"></div>
+        <div class="drawer-foot">
+          <span id="pickCount">เลือกแล้ว 0</span>
+          <button type="button" class="btn" id="addToStore" disabled>Add item</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== Popup: สร้าง/แก้ไขร้าน ========== -->
+<div class="modal" id="storeModal">
+  <form class="sheet" id="storeForm">
+    <button type="button" class="x" data-close>&times;</button>
+    <div class="mrow">
+      <div class="picbox" id="storePic"></div>
+      <div class="mfields">
+        <input id="storeName" placeholder="Store name" required maxlength="40" />
+        <div class="addrow">
+          <input id="collabInput" placeholder="+ Add collabor (username)" />
+          <button type="button" class="mini" id="collabAdd">Add</button>
+        </div>
+        <div id="collabChips" class="chips"></div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <label class="mini">Import picture<input type="file" id="storeFile" accept="image/*" hidden /></label>
+      <span class="spacer"></span>
+      <button type="button" class="icon-btn hidden" id="storeDelete" aria-label="close store"><svg class="ic"><use href="#i-trash"/></svg></button>
+      <button class="mini dark" id="storeSave">Create shop</button>
+    </div>
+    <div id="storeError" class="error"></div>
+  </form>
+</div>
+
+<!-- ========== Popup: สร้าง/แก้ไขสินค้า ========== -->
+<div class="modal" id="itemModal">
+  <form class="sheet" id="itemForm">
+    <button type="button" class="x" data-close>&times;</button>
+    <div class="mrow">
+      <div class="picbox" id="itemPic"></div>
+      <div class="mfields">
+        <input id="itemName" placeholder="Item name" required maxlength="100" />
+        <div class="two">
+          <input id="itemCode" placeholder="Item ID" readonly tabindex="-1" />
+          <input id="itemPrice" type="number" min="0" step="0.01" placeholder="Price" required inputmode="decimal" />
+        </div>
+        <div class="stepper">
+          <span>Amount</span>
+          <button type="button" class="mini" id="amtMinus">−</button>
+          <input id="itemStock" type="number" min="0" value="0" required inputmode="numeric" />
+          <button type="button" class="mini" id="amtPlus">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <label class="mini"><span id="itemFileText">Import picture</span><input type="file" id="itemFile" accept="image/*" hidden /></label>
+      <span class="spacer"></span>
+      <button type="button" class="icon-btn hidden" id="itemDelete" aria-label="delete item"><svg class="ic"><use href="#i-trash"/></svg></button>
+      <button class="mini dark" id="itemSave">Create item</button>
+    </div>
+    <div id="itemError" class="error"></div>
+  </form>
+</div>
+
+<!-- ========== Popup: เลือกคอลัมน์ Selling status ========== -->
+<div class="modal" id="colsModal">
+  <div class="sheet white">
+    <button type="button" class="x" data-close>&times;</button>
+    <strong>Selling status</strong>
+    <div id="colsList" class="cols"></div>
+    <div class="mfoot"><span class="spacer"></span><button class="mini" id="colsSave">Save change</button></div>
+  </div>
+</div>
+
+<!-- ========== Popup: กล่องคำเชิญ ========== -->
+<div class="modal" id="mailModal">
+  <div class="sheet white">
+    <button type="button" class="x" data-close>&times;</button>
+    <strong>Invitations</strong>
+    <div id="mailList" class="mails"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
